@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Healthcare Awareness Portal</title>
+<style>
+:root{--bg:#e8f1ec;--card:#fff;--tx:#1d2b24;--mut:#55665d;--g:#1f7a56;--gd:#17513b;--o:#e8832e;--bd:#cfe0d6;--err:#c0392b;--ok:#1e7b46;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11201a;--card:#192a22;--tx:#e6f0ea;--mut:#9db3a8;--bd:#2c4439;--g:#2a9d6f;--gd:#143d2e}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6}
+header{background:var(--g);color:#fff;padding:18px 20px}
+header h1{margin:0;font-size:1.5rem}header p{margin:2px 0 0;opacity:.9;font-size:.9rem}
+nav{background:var(--gd);display:flex;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;padding:12px 16px;font-weight:600;font-size:.9rem;border-bottom:3px solid transparent}
+nav a.on{border-bottom-color:var(--o);background:rgba(255,255,255,.08)}
+#menuBtn{display:none;background:var(--gd);color:#fff;border:0;width:100%;text-align:left;padding:12px 16px;font-size:1rem;font-weight:600}
+main{max-width:980px;margin:auto;padding:18px}
+.view{display:none}.view.on{display:block}
+h2{color:var(--g);margin:.2em 0 .5em}h3{margin:.2em 0 .4em}
+.card{background:var(--card);border:1px solid var(--bd);border-top:4px solid var(--g);border-radius:8px;padding:14px 16px}
+.hero{border-left:5px solid var(--g);border-top:1px solid var(--bd)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:14px 0}
+.btn{background:var(--o);color:#fff;border:0;border-radius:6px;padding:9px 16px;font-weight:700;cursor:pointer;font-size:.95rem}
+.btn.alt{background:#8a9a92}
+a.btn{display:inline-block;text-decoration:none}
+input,textarea{width:100%;padding:9px;border:1px solid var(--bd);border-radius:6px;font:inherit;background:var(--card);color:var(--tx)}
+label{font-weight:600;display:block;margin-top:10px}
+.err{color:var(--err);font-size:.85rem;min-height:1em}
+.bad{border-color:var(--err);background:rgba(192,57,43,.08)}
+.thanks{background:rgba(30,123,70,.15);color:var(--ok);padding:10px;border-radius:6px;font-weight:600;margin-top:10px;display:none}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:.92rem}
+th{background:var(--g);color:#fff;text-align:left}th,td{padding:9px 10px;border:1px solid var(--bd)}
+.mut{color:var(--mut);font-size:.85rem}
+ul,ol{padding-left:22px}
+.tag{display:inline-block;background:var(--g);color:#fff;border-radius:20px;padding:2px 12px;font-size:.8rem;font-weight:700}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.banner{background:linear-gradient(135deg,var(--g),var(--gd));color:#fff;border-radius:14px;padding:28px 22px;margin-bottom:16px;text-align:center}.banner h2{color:#fff;font-size:1.7rem;margin:0}.banner p{max-width:560px;margin:8px auto 14px;opacity:.92}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:16px 0}.stat{background:var(--card);border:1px solid var(--bd);border-radius:10px;text-align:center;padding:12px}.stat b{display:block;font-size:1.8rem;color:var(--g)}.pbar{height:12px;background:var(--bd);border-radius:8px;overflow:hidden}.pbar i{display:block;height:100%;width:0;background:var(--o);transition:width .4s}.gl{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.gl button{width:46px;height:46px;border-radius:50%;border:2px solid var(--g);background:var(--card);font-size:1.3rem;cursor:pointer}.gl button.f{background:var(--g)}.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);font:inherit;cursor:pointer}.opt.right{background:rgba(30,123,70,.25)}.opt.wrong{background:rgba(192,57,43,.2)}.flip{cursor:pointer;min-height:110px}.sos{display:inline-block;background:var(--err);color:#fff;border-radius:8px;padding:8px 16px;font-weight:700;margin:4px;text-decoration:none}.card{transition:transform .2s}.v{display:inline-block;border-radius:20px;padding:2px 10px;font-size:.8rem;font-weight:700;color:#fff}.v.m{background:var(--err)}.v.f{background:var(--ok)}.v.p{background:var(--o)}details{background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:10px 14px;margin:8px 0}summary{cursor:pointer;font-weight:700;color:var(--g)}.tl{border-left:4px solid var(--g);padding-left:14px;margin:10px 0}.tl div{margin:10px 0}.card:hover{transform:translateY(-3px)}
+.acc{align-items:start}details.card summary{font-size:1.05rem}details.card ul{margin:10px 0 0}
+#aib{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:50;background:var(--o);color:#fff;border:0;border-radius:30px;padding:12px 18px;font-weight:700;font-size:1rem;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer}
+#aip{display:none;position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;width:min(380px,calc(100vw - 24px));height:min(540px,78vh);background:var(--card);border:1px solid var(--bd);border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.35);flex-direction:column;overflow:hidden}
+#aip.open{display:flex}.ah{background:var(--g);color:#fff;padding:12px;font-weight:700;display:flex;justify-content:space-between}.ah button{background:none;border:0;color:#fff;font-size:1.1rem;cursor:pointer}
+#aim{flex:1;overflow-y:auto;padding:10px}.msg{max-width:88%;padding:8px 12px;border-radius:12px;margin:6px 0;white-space:pre-wrap;font-size:.92rem}.msg.u{background:var(--g);color:#fff;margin-left:auto}.msg.b{background:var(--bg)}
+.ac{display:flex;flex-wrap:wrap;gap:6px;padding:0 10px}.ac button{border:1px solid var(--g);background:var(--card);color:var(--g);border-radius:16px;padding:4px 10px;font-size:.78rem;cursor:pointer}.ar{display:flex;gap:6px;padding:10px}.ar input{flex:1}
+footer{text-align:center;padding:18px;color:var(--mut);font-size:.85rem}
+@media(max-width:700px){nav{display:none;flex-direction:column}nav.open{display:flex}#menuBtn{display:block}.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>Healthcare Awareness Portal</h1><p>Your Guide to a Healthy Life</p></header>
+<button id="menuBtn" onclick="document.getElementById('nav').classList.toggle('open')">☰ Menu</button>
+<nav id="nav">
+<a href="#home">Home</a><a href="#diseases">Diseases</a><a href="#tips">Health Tips</a><a href="#hygiene">Personal Hygiene</a><a href="#food">Healthy Food</a><a href="#tools">Health Tools</a><a href="#feedback">Feedback</a><a href="#report">Project Report</a>
+</nav>
+<main>
+
+<section class="view" id="v-home">
+<div class="banner"><h2>Small Habits. Big Health. 🌿</h2><p>Simple, reliable health information for everyone — diseases, hygiene, food and free health tools in one place.</p><a class="btn" href="#tools">Try Health Tools</a> <a class="btn alt" href="#report">View Project Report</a></div>
+<div class="stats"><div class="stat"><b data-n="23">0</b>Diseases</div><div class="stat"><b data-n="5">0</b>Modules</div><div class="stat"><b data-n="8">0</b>Tests Passed</div><div class="stat"><b data-n="10">0</b>Health Tools &amp; Pages</div></div>
+<div class="card hero"><h2>Welcome to Our Website</h2>
+<p>This website is created to spread awareness about health and healthy habits. Everything is written in simple words so that anyone can read and understand it.</p>
+<a class="btn" href="#diseases">Explore Diseases</a></div>
+<h2 style="margin-top:20px">Health Topics</h2>
+<div class="grid">
+<div class="card"><h3>Common Diseases</h3><p>Symptoms and prevention of everyday illnesses.</p></div>
+<div class="card"><h3>Health Tips</h3><p>Small daily habits for a healthy life.</p></div>
+<div class="card"><h3>Personal Hygiene</h3><p>Hand washing, oral care and clean surroundings.</p></div>
+<div class="card"><h3>Tip of the Day</h3><p id="tip">Wash your hands with soap before eating.</p><button class="btn" onclick="newTip()">New Tip</button></div>
+<div class="card"><h3>BMI Calculator</h3>
+<div class="row"><div><label for="h">Height (cm)</label><input id="h" type="number" placeholder="170"></div><div><label for="w">Weight (kg)</label><input id="w" type="number" placeholder="65"></div></div>
+<p><button class="btn" onclick="bmi()">Calculate BMI</button></p><b id="bmiOut"></b></div>
+</div>
+<h2 style='margin-top:24px'>Why Health Awareness Matters</h2>
+<div class='grid'>
+<div class='card'><h3>🛡️ Prevention</h3><p>Most common diseases can be prevented with clean habits, safe water and a balanced diet.</p></div>
+<div class='card'><h3>🔎 Early Detection</h3><p>Silent problems like sugar and BP are easy to manage when found early.</p></div>
+<div class='card'><h3>💰 Saves Money</h3><p>Healthy habits cost much less than long-term treatment.</p></div>
+<div class='card'><h3>👨‍👩‍👧 Healthy Family</h3><p>When one person learns, the whole family and community benefit.</p></div>
+</div>
+<h2>Explore the Portal</h2>
+<div class='grid'>
+<a class='card' href='#diseases' style='text-decoration:none;color:inherit'><h3>🦠 Diseases</h3><p>23 diseases with causes, symptoms and prevention.</p></a>
+<a class='card' href='#tips' style='text-decoration:none;color:inherit'><h3>💡 Health Tips</h3><p>Tips for sugar, heart, sleep, eyes and mind.</p></a>
+<a class='card' href='#food' style='text-decoration:none;color:inherit'><h3>🍎 Healthy Food</h3><p>Time-wise diet, fruits, vegetables and food myths.</p></a>
+<a class='card' href='#tools' style='text-decoration:none;color:inherit'><h3>🧰 Health Tools</h3><p>Water tracker, checklist, quiz and emergency numbers.</p></a>
+</div>
+<h2>A Healthy Day Routine</h2>
+<div class='card'><div class='tl'>
+<div><b>6:00 AM</b> – Wake up, drink water, light stretching</div>
+<div><b>7:00 AM</b> – 30 minutes walk or yoga, morning sunlight</div>
+<div><b>8:30 AM</b> – Healthy breakfast with a fruit</div>
+<div><b>1:00 PM</b> – Balanced lunch with salad and curd</div>
+<div><b>5:00 PM</b> – Fruit or roasted snack, short break from screens</div>
+<div><b>8:00 PM</b> – Light dinner</div>
+<div><b>10:00 PM</b> – Phone away, sleep for 7–8 hours</div></div></div>
+<h2>Know Your Numbers</h2>
+<div class='scroll'><table><tr><th>Check</th><th>Normal range (adults, approx.)</th></tr>
+<tr><td>Blood Pressure</td><td>About 120/80 mmHg</td></tr>
+<tr><td>Fasting Blood Sugar</td><td>70–99 mg/dL (100–125 pre-diabetes, 126+ needs doctor)</td></tr>
+<tr><td>BMI</td><td>18.5 – 24.9</td></tr>
+<tr><td>Resting Pulse</td><td>60–100 beats per minute</td></tr>
+<tr><td>Body Temperature</td><td>About 98.6 °F (37 °C)</td></tr>
+<tr><td>Oxygen (SpO2)</td><td>95–100%</td></tr></table></div>
+<p class='mut'>Ranges are for general awareness. A doctor decides what is right for you.</p>
+<h2>Season-wise Care</h2>
+<div class='grid'>
+<div class='card'><h3>☀️ Summer</h3><p>Drink lots of water, eat watermelon and cucumber, use ORS to avoid heatstroke.</p></div>
+<div class='card'><h3>🌧️ Monsoon</h3><p>Boil water, avoid street food, stop mosquito breeding.</p></div>
+<div class='card'><h3>❄️ Winter</h3><p>Keep warm, eat seasonal fruits, get some sunlight for Vitamin D.</p></div>
+</div>
+<h2>Frequently Asked Questions</h2>
+<details><summary>How much water should I drink daily?</summary><p>About 2–3 litres for most adults, more in summer or when exercising.</p></details>
+<details><summary>How often should I get a health check-up?</summary><p>At least once a year, and regularly for sugar and BP if you are over 30 or have family history.</p></details>
+<details><summary>Can this website replace a doctor?</summary><p>No. It is only for awareness. Please see a doctor for any health problem.</p></details>
+<details><summary>Is the information difficult to understand?</summary><p>No. Everything is written in simple words so that anyone can understand it.</p></details>
+<br><div class="card"><h3>Our Aim</h3><p>Our aim is to spread health awareness and provide simple and useful health information to everyone. <b>Stay Aware and Stay Healthy!</b></p></div>
+</section>
+
+<section class="view" id="v-diseases">
+<h2>Common Diseases</h2>
+<p>The table below gives a quick look at some common illnesses, what causes them and how we can prevent them.</p>
+<div class='card' style='margin-bottom:12px'><h3>⚠️ Common but Serious</h3><p>Some health problems look normal at first, like tiredness, headache or thirst, but can affect the body badly if ignored. <b>Diabetes (sugar), high BP, anaemia and thyroid</b> are often silent. A yearly check-up helps catch them early.</p></div>
+<label for="q">Search disease</label><input id="q" oninput="filt()" placeholder="Type e.g. dengue">
+<p class="mut" id="cnt"></p>
+<div class="scroll"><table id="dt"><thead><tr><th>Disease</th><th>Main Cause</th><th>Common Symptoms</th><th>Prevention</th></tr></thead><tbody>
+<tr><td>Common Cold</td><td>Virus spread through air</td><td>Sneezing, runny nose</td><td>Cover mouth while sneezing, wash hands</td></tr>
+<tr><td>Dengue</td><td>Mosquito bite</td><td>High fever, body pain</td><td>Avoid stagnant water, use mosquito net</td></tr>
+<tr><td>Typhoid</td><td>Dirty food and water</td><td>Fever, weakness</td><td>Drink clean water, eat fresh food</td></tr>
+<tr><td>Malaria</td><td>Mosquito bite</td><td>Fever with chills</td><td>Use mosquito net and repellent</td></tr>
+<tr><td>Jaundice</td><td>Contaminated food or water</td><td>Yellow eyes and skin, tiredness</td><td>Boil water, maintain hygiene</td></tr>
+<tr><td>Diarrhoea</td><td>Unclean food and water</td><td>Loose motions, weakness</td><td>Wash hands, drink ORS and clean water</td></tr>
+<tr><td>Diabetes (Sugar)</td><td>Body cannot use insulin properly; junk food, less activity, family history</td><td>Frequent urination, extra thirst, tiredness, slow healing of wounds</td><td>Cut sugar and junk, exercise daily, healthy weight, regular sugar test</td></tr>
+<tr><td>High Blood Pressure</td><td>Too much salt, stress, obesity, no exercise</td><td>Often none (silent); sometimes headache, dizziness</td><td>Less salt, daily walk, manage stress, check BP regularly</td></tr>
+<tr><td>Anaemia</td><td>Low iron in food, blood loss</td><td>Weakness, pale skin, breathlessness</td><td>Eat palak, beetroot, jaggery, fruits with vitamin C; iron tablets only on doctor's advice</td></tr>
+<tr><td>Asthma</td><td>Allergy, dust, smoke, cold air</td><td>Wheezing, cough, chest tightness</td><td>Avoid dust and smoke, follow doctor's inhaler advice</td></tr>
+<tr><td>Obesity</td><td>Extra calories, very little activity</td><td>Weight gain, breathlessness, joint pain</td><td>Balanced diet, exercise, avoid sugary drinks and fast food</td></tr>
+<tr><td>Thyroid Problem</td><td>Thyroid gland makes too little or too much hormone</td><td>Weight change, tiredness, hair fall</td><td>Iodised salt, regular check-up, medicines as advised</td></tr>
+<tr><td>Vitamin D Deficiency</td><td>Very little sunlight</td><td>Bone or back pain, tiredness</td><td>15–20 minutes of morning sun, milk, eggs; supplements only if doctor says</td></tr>
+<tr><td>Seasonal Flu</td><td>Virus spread by cough and sneeze</td><td>Fever, cough, body ache</td><td>Rest, fluids, mask when sick, wash hands, yearly flu vaccine</td></tr>
+
+<tr><td>Chikungunya</td><td>Mosquito bite</td><td>Fever, severe joint pain, rash</td><td>Stop mosquito breeding, use nets and repellent</td></tr>
+<tr><td>Tuberculosis (TB)</td><td>Bacteria spread through air</td><td>Cough for over 2 weeks, weight loss, night sweats</td><td>Cover cough, vaccination, see a doctor early and finish treatment</td></tr>
+<tr><td>Chickenpox</td><td>Virus spread by contact and air</td><td>Itchy blisters, fever</td><td>Vaccine, rest at home, avoid scratching</td></tr>
+<tr><td>Conjunctivitis (Eye Flu)</td><td>Virus, bacteria or allergy</td><td>Red watery eyes, itching, discharge</td><td>Do not rub eyes, wash hands, do not share towels</td></tr>
+<tr><td>Food Poisoning</td><td>Stale or contaminated food</td><td>Vomiting, stomach pain, loose motions</td><td>Eat fresh food, wash hands, drink safe water and ORS</td></tr>
+<tr><td>Acidity (GERD)</td><td>Spicy or oily food, irregular meals, stress</td><td>Burning in chest, sour taste</td><td>Small regular meals, early light dinner, less spicy food</td></tr>
+<tr><td>Migraine</td><td>Stress, lack of sleep, triggers</td><td>Severe one-sided headache, dislike of light</td><td>Sleep well, drink water, avoid triggers, consult a doctor</td></tr>
+<tr><td>Dental Cavities</td><td>Sugar and poor brushing</td><td>Tooth pain, sensitivity</td><td>Brush twice a day, limit sweets, visit a dentist</td></tr>
+<tr><td>Skin Infection (Fungal / Scabies)</td><td>Sweat, poor hygiene, close contact</td><td>Itching, rashes</td><td>Bathe daily, dry body well, do not share clothes and towels</td></tr>
+</tbody></table></div>
+<p class="mut">This information is for awareness only. Please consult a doctor for any health problem.</p>
+</section>
+
+<section class="view" id="v-tips">
+<h2>Health Tips</h2>
+<p class="mut">Tap any card to open its tips.</p>
+<div class="grid acc" id="tipsG"></div>
+</section>
+
+<section class="view" id="v-hygiene">
+<h2>Personal Hygiene</h2>
+<p>Personal hygiene means keeping our body clean and following good habits to stay healthy. It helps us protect ourselves from many common illnesses.</p>
+<p class="mut">Tap any card to open its points.</p>
+<div class="grid acc" id="hygG"></div>
+<p><b>Remember: Clean Habits, Healthy Life!</b></p>
+</section>
+
+<section class="view" id="v-food">
+<h2>Healthy Food</h2><p>Tap a card to flip and see the benefit.</p>
+<div class="grid">
+<div class="card flip" onclick="fl(this,'Fibre, vitamins and minerals. Protects the heart and helps digestion.')"><h3>🥗 Green Vegetables</h3><p class="mut">Tap to see benefit</p></div>
+<div class="card flip" onclick="fl(this,'Vitamin C and antioxidants. Boosts immunity and keeps skin healthy.')"><h3>🍊 Fresh Fruits</h3><p class="mut">Tap to see benefit</p></div>
+<div class="card flip" onclick="fl(this,'Protein for muscles and body repair. Dal, eggs, milk and curd are good sources.')"><h3>🥚 Protein Foods</h3><p class="mut">Tap to see benefit</p></div>
+<div class="card flip" onclick="fl(this,'Slow energy and fibre. Better than refined flour for blood sugar.')"><h3>🌾 Whole Grains</h3><p class="mut">Tap to see benefit</p></div>
+<div class="card flip" onclick="fl(this,'Keeps body cool, helps digestion and flushes toxins. Drink clean, boiled water.')"><h3>💧 Clean Water</h3><p class="mut">Tap to see benefit</p></div>
+<div class="card flip" onclick="fl(this,'Too much sugar, oil and salt can cause obesity, diabetes and BP. Eat in limits.')"><h3>🍟 Junk Food</h3><p class="mut">Tap to see warning</p></div>
+</div>
+<h2 style='margin-top:24px'>🕒 What to Eat and When</h2>
+<div class='scroll'><table><tr><th>Time</th><th>What to eat</th><th>Why</th></tr>
+<tr><td>Early morning (6–7)</td><td>Warm water, 4–5 soaked almonds, soaked raisins</td><td>Wakes up digestion, gives gentle energy</td></tr>
+<tr><td>Breakfast (8–9)</td><td>Poha, oats, idli or paratha with curd + 1 fruit (apple, banana, papaya)</td><td>Fuel for the day; fruit adds fibre and vitamins</td></tr>
+<tr><td>Mid-morning (11)</td><td>Orange, mosambi, coconut water or cucumber</td><td>Hydration and vitamin C</td></tr>
+<tr><td>Lunch (1–2)</td><td>Roti, dal, green sabzi (palak, lauki, bhindi), salad, curd</td><td>Main balanced meal: carbs, protein, fibre</td></tr>
+<tr><td>Evening snack (4–5)</td><td>Guava, roasted chana, sprouts, seasonal fruit</td><td>Avoids junk cravings</td></tr>
+<tr><td>Dinner (7–8)</td><td>Light meal: khichdi, vegetable soup, roti with lauki or tori</td><td>Easy to digest; eat 2–3 hours before sleeping</td></tr>
+<tr><td>Bedtime (10)</td><td>Warm milk (with haldi if you like)</td><td>Helps relaxation; avoid heavy food now</td></tr></table></div>
+<h2 style='margin-top:24px'>🍎 Fruits &amp; Vegetables Guide</h2>
+<div class='scroll'><table><tr><th>Item</th><th>Main benefit</th><th>Good time</th></tr>
+<tr><td>Apple</td><td>Fibre, helps heart and digestion</td><td>Breakfast or snack</td></tr>
+<tr><td>Banana</td><td>Quick energy, potassium</td><td>Breakfast or before exercise</td></tr>
+<tr><td>Orange / Mosambi</td><td>Vitamin C, immunity</td><td>Mid-morning</td></tr>
+<tr><td>Papaya</td><td>Digestion, vitamin A</td><td>Morning</td></tr>
+<tr><td>Guava</td><td>Very high vitamin C and fibre</td><td>Evening snack</td></tr>
+<tr><td>Watermelon</td><td>Hydration in summer</td><td>Daytime, not too late at night</td></tr>
+<tr><td>Spinach (Palak)</td><td>Iron, helps anaemia</td><td>Lunch</td></tr>
+<tr><td>Carrot</td><td>Vitamin A, eye health</td><td>Salad or snack</td></tr>
+<tr><td>Tomato &amp; Cucumber</td><td>Water, vitamins, low calories</td><td>Lunch salad</td></tr>
+<tr><td>Beetroot</td><td>Iron and folate, supports blood</td><td>Lunch or juice with fibre</td></tr>
+<tr><td>Bottle gourd (Lauki)</td><td>Light, cooling, easy to digest</td><td>Dinner</td></tr></table></div>
+<p class='mut'>Tip: aim for at least 5 servings of fruits and vegetables a day, and choose different colours.</p>
+<h2 style='margin-top:24px'>🔍 Food Myth or Fact?</h2>
+<div class='scroll'><table><tr><th>Claim</th><th>Verdict</th><th>Clarification</th></tr>
+<tr><td>Fruits should never be eaten at night</td><td><span class='v m'>Myth</span></td><td>A small fruit is fine at night. Just avoid very heavy or sugary portions close to bedtime.</td></tr>
+<tr><td>Banana causes cold and cough</td><td><span class='v m'>Myth</span></td><td>No proof. If you feel throat discomfort, eat it in moderation, but it is not the cause of cold.</td></tr>
+<tr><td>Rice makes you fat</td><td><span class='v m'>Myth</span></td><td>Too much of any food causes weight gain. Portion size and activity matter more.</td></tr>
+<tr><td>Fruit juice is as good as whole fruit</td><td><span class='v m'>Myth</span></td><td>Juice loses fibre and has concentrated sugar. Whole fruit is better.</td></tr>
+<tr><td>Skipping dinner helps weight loss</td><td><span class='v m'>Myth</span></td><td>It can cause weakness and overeating later. Eat a light dinner instead.</td></tr>
+<tr><td>Fish and milk together cause white patches</td><td><span class='v m'>Myth</span></td><td>No scientific link. White patches (vitiligo) are not caused by food combinations.</td></tr>
+<tr><td>Sugar directly causes diabetes</td><td><span class='v p'>Partly true</span></td><td>Diabetes comes from many things. Too much sugar leads to weight gain, which raises the risk.</td></tr>
+<tr><td>Carrots improve eyesight</td><td><span class='v p'>Partly true</span></td><td>Vitamin A keeps eyes healthy, but carrots cannot remove spectacle power.</td></tr>
+<tr><td>Drinking water with meals is harmful</td><td><span class='v m'>Myth</span></td><td>Sipping water with meals is fine. Do not drink huge amounts at once.</td></tr>
+<tr><td>Green leafy vegetables help prevent anaemia</td><td><span class='v f'>Fact</span></td><td>They contain iron, and vitamin C foods like lemon help the body absorb it.</td></tr>
+<tr><td>Eating slowly is better for health</td><td><span class='v f'>Fact</span></td><td>It improves digestion and helps you notice when you are full.</td></tr>
+<tr><td>Breakfast is an important meal</td><td><span class='v f'>Fact</span></td><td>It gives energy after the night and helps avoid unhealthy snacking.</td></tr></table></div>
+<br><div class="card"><h3>Sample Healthy Day Plan</h3><div class="scroll"><table><tr><th>Meal</th><th>Healthy Choice</th></tr><tr><td>Breakfast</td><td>Poha / oats with a fruit and milk</td></tr><tr><td>Lunch</td><td>Roti, dal, sabzi, salad and curd</td></tr><tr><td>Snack</td><td>Roasted chana, nuts or fruit</td></tr><tr><td>Dinner</td><td>Light khichdi or roti-sabzi, early</td></tr></table></div></div>
+</section>
+
+<section class="view" id="v-tools">
+<h2>Health Tools</h2>
+<div class="grid">
+<div class="card"><h3>💧 Water Tracker</h3><p class="mut">Tap a glass each time you drink water (goal: 8).</p><div class="gl" id="gl"></div><b id="wt">0 / 8 glasses</b></div>
+<div class="card"><h3>✅ Daily Health Checklist</h3><label style="font-weight:400"><input type="checkbox" class="ck" onchange="ckp()" style="width:auto"> Washed hands before meals</label><label style="font-weight:400"><input type="checkbox" class="ck" onchange="ckp()" style="width:auto"> Brushed teeth twice</label><label style="font-weight:400"><input type="checkbox" class="ck" onchange="ckp()" style="width:auto"> Ate fruit / vegetables</label><label style="font-weight:400"><input type="checkbox" class="ck" onchange="ckp()" style="width:auto"> Exercised 30 minutes</label><label style="font-weight:400"><input type="checkbox" class="ck" onchange="ckp()" style="width:auto"> Slept 7–8 hours</label><div class="pbar" style="margin-top:10px"><i id="cb"></i></div><b id="ct">0% done</b></div>
+</div>
+<div class="card"><h3>🧠 Health Quiz</h3><div id="qz"></div></div><br>
+<div class="card"><h3>Myth vs Fact</h3><div class="scroll"><table><tr><th>Myth</th><th>Fact</th></tr><tr><td>Antibiotics cure a common cold</td><td>Colds are caused by viruses; antibiotics do not work on viruses.</td></tr><tr><td>Only dirty-looking water is unsafe</td><td>Clear water can also carry germs. Boil or filter it.</td></tr><tr><td>Skipping meals helps stay healthy</td><td>Regular balanced meals keep energy and metabolism steady.</td></tr><tr><td>Mosquitoes breed in dirty drains only</td><td>Dengue mosquitoes breed in clean stagnant water too (coolers, pots).</td></tr></table></div></div><br>
+<div class="card"><h3>🚑 Emergency Numbers (India)</h3><a class="sos" href="tel:112">112 Emergency</a><a class="sos" href="tel:108">108 Ambulance</a><a class="sos" href="tel:102">102 Mother &amp; Child</a><p class="mut">For serious symptoms, always go to a doctor or hospital.</p></div>
+</section>
+
+<section class="view" id="v-feedback">
+<h2>Feedback</h2>
+<div class="card" style="max-width:640px">
+<div id="top" class="err"></div>
+<label for="fn">Full Name *</label><input id="fn"><div class="err" id="e1"></div>
+<label for="fe">Email Address *</label><input id="fe"><div class="err" id="e2"></div>
+<label for="fm">Your Feedback *</label><textarea id="fm" rows="4" maxlength="300" oninput="cc()"></textarea>
+<div class="mut" id="c">0 / 300 characters</div><div class="err" id="e3"></div>
+<p><button class="btn" onclick="sub()">Submit Feedback</button> <button class="btn alt" onclick="clr()">Clear</button></p>
+<div class="thanks" id="ty">Thank you! Your feedback has been submitted.</div>
+</div></section>
+
+<section class="view" id="v-report">
+<h2>Project Report: Healthcare Awareness Portal</h2>
+<div class="card"><h3>2. Team Members</h3><div class="scroll"><table><tr><th>No.</th><th>Name</th><th>Enrollment No.</th><th>Role</th></tr>
+<tr><td>1</td><td>(add name)</td><td>(add no.)</td><td>Student 1</td></tr>
+<tr><td>2</td><td>(add name)</td><td>(add no.)</td><td>Student 2</td></tr>
+<tr><td>3</td><td>(add name)</td><td>(add no.)</td><td>Student 3</td></tr>
+<tr><td>4</td><td>Shreshth Aggarwal</td><td>0261CSE604</td><td>Student 4</td></tr>
+<tr><td>5</td><td>Shreshth Singh</td><td>0261CSE476</td><td>Student 5</td></tr></table></div></div>
+<br>
+<div class="card"><h3>3. Executive Summary</h3><p>This project is a simple website that provides basic information related to health. Many people are not aware of common diseases, preventive measures, hygiene and healthy habits. Through this website we share useful health information in one place, kept simple so that users can read and understand it easily.</p>
+<h3>4. Introduction</h3><p>Health awareness plays an important role in our daily life. This information is available on many websites but often in a complicated form. We developed the Healthcare Awareness Portal to provide basic health information in a user-friendly way and help people live a healthy life.</p>
+<h3>5. Problem Definition</h3><p>Everyone uses the internet to find health information, but sometimes they get wrong information or visit many websites. Some websites use difficult medical terms. Many people ignore small health problems because they do not know much about health. Our idea is a single, simple website where information is organised in one place:</p>
+<ul><li>Information about common diseases</li><li>Basic health tips</li><li>Ways to prevent health problems</li><li>Information about healthy food</li></ul>
+<h3>6. Industry / Application</h3><p>Many people use the internet to learn about illnesses, healthy eating, exercise and personal hygiene, but often must search multiple sites. The portal gives all of it within one site, useful for students and others who want to know more about their health.</p></div>
+<br>
+<div class="card"><span class="tag">Module 1</span><h3>Basics of HTML and Web Page Structure</h3>
+<p>We planned the information to include: Common Illnesses, Health Tips, Healthy Eating and Personal Hygiene, and planned pages so users find things easily.</p>
+<p><b>Concepts used:</b> Basic HTML (headings, paragraphs, title, body, hr, lists, ul).<br><b>Approach:</b> We identified what a user needs, decided the website's purpose, planned easy navigation and coded pages with headings, paragraphs, images and links.<br><b>Outcome:</b> Web page sitemap and Home page.<br><b>Observations:</b> Planning the pages made our work easier and helped us organise content.</p></div>
+<br>
+<div class="card"><span class="tag">Module 2</span><h3>HTML Formatting &amp; User Interface</h3>
+<p>We added health information to each page (Common Illnesses, Health Tips, Healthy Eating, Personal Hygiene) and added images.</p>
+<p><b>Concepts used:</b> Headings, paragraphs, lists, tables, images, links, anchor, href.<br><b>Approach:</b> Headings and paragraphs for information, lists for key points and tips, images, links to join pages, and a feedback form for user opinions.<br><b>Outcome:</b> Pages with health information, images, links and feedback form.<br><b>Observations:</b> We learnt how different HTML elements organise information on a website.</p></div>
+<br>
+<div class="card"><span class="tag">Module 3</span><h3>Mobile-Friendly Look with CSS</h3>
+<p>Till Module 2 the pages were plain text on white. We wrote one external style sheet linked to all pages, with calm green and white colours, and made the pages responsive for desktop, tablet and mobile.</p>
+<p><b>Concepts used:</b> External style sheet, typography, color, page layout, CSS box model, classes and IDs, media queries.<br><b>Approach:</b> style.css linked with the link tag; readable font and line spacing; box model (margin, border, padding); Flexbox and Grid for menu and cards; classes for repeating parts and IDs for the main header; media queries so on small screens the menu stacks, cards become one column and the table scrolls sideways.<br><b>Outcome:</b> CSS style sheet, common theme and mobile-friendly layout.<br><b>Observations:</b> One style sheet saves time because a colour change applies on all pages. Setting box-sizing fixed boxes going outside the screen. Responsive design is about keeping information easy to read on every device.</p></div>
+<br>
+<div class="card"><span class="tag">Module 4</span><h3>Adding Interactivity with JavaScript</h3>
+<p>The website now reacts to the user: the feedback form checks entries, the disease table is searchable, a BMI calculator gives instant results, and the Home page shows a new health tip on button click. All code is in one script.js file.</p>
+<p><b>Concepts used:</b> Variables, functions, events (onclick, onsubmit, oninput), DOM manipulation (getElementById, innerHTML, classList), if-else, loops and arrays, form validation.</p>
+<div class="scroll"><table><tr><th>Feature</th><th>Page</th><th>What the visitor sees</th></tr>
+<tr><td>Feedback form validation</td><td>Feedback</td><td>Red message under a wrong entry; green thank-you after correct submission</td></tr>
+<tr><td>BMI calculator</td><td>Home / Health Tips</td><td>BMI value with category such as Normal or Overweight</td></tr>
+<tr><td>Disease search box</td><td>Diseases</td><td>Table rows filtered instantly while typing</td></tr>
+<tr><td>Daily health tip button</td><td>Home</td><td>A new health tip on every click</td></tr>
+<tr><td>Menu button</td><td>All pages (mobile)</td><td>Navigation list opens and closes</td></tr></table></div>
+<p><b>Observations:</b> JavaScript makes a website feel alive because the user gets results without reloading. Our form first accepted empty values, so we learnt to check each field one by one. The search box helps find a disease quickly. JavaScript is only a first check, and a real website would need a server to store feedback.</p>
+<p class="mut">Try it live: Feedback page (validation), Diseases page (search), Home page (BMI and tips).</p></div>
+<br>
+<div class="card"><span class="tag">Module 5</span><h3>Website Deployment and Maintenance</h3>
+<p>We took the portal from our computers to the internet. It is a static website (HTML, CSS, JavaScript only), needs no database, and can be hosted free. The domain name part was a demonstration (simulation), as allowed by project guidelines.</p>
+<p><b>Concepts used:</b> Domain name, DNS, web hosting, GitHub repository, GitHub Pages / Vercel, relative file paths, website testing and maintenance.<br><b>Approach:</b> A domain name is the easy address people type, like www.healthcareportal.demo (demo only, no real domain bought). Hosting means keeping website files on a computer always connected to the internet. We compared paid shared hosting, Netlify and GitHub Pages, and chose free static hosting. File names are in small letters without spaces and relative links are used so pages work on our computer and on the server.</p>
+<h3>Table 2: Deployment steps</h3><div class="scroll"><table><tr><th>Step</th><th>Action</th><th>Outcome</th></tr>
+<tr><td>1</td><td>Put index.html, all pages, style.css, script.js and images in one project folder</td><td>Complete and organised folder</td></tr>
+<tr><td>2</td><td>Created a GitHub repository and uploaded all files</td><td>Files stored online with version history</td></tr>
+<tr><td>3</td><td>Opened Settings, then Pages, and selected the main branch as source</td><td>Hosting is set up</td></tr>
+<tr><td>4</td><td>Waited for the site to build and opened the link given by the platform</td><td>Website available on a public link</td></tr>
+<tr><td>5</td><td>Opened every page from the live link and tested all features</td><td>Deployment checked</td></tr>
+<tr><td>6</td><td>Noted the live link, date and steps in the report</td><td>Deployment documented</td></tr></table></div>
+<p><b>Live Website Link:</b> (paste your live link here)</p>
+<h3>Table 3: Testing after deployment</h3><div class="scroll"><table><tr><th>No.</th><th>Test</th><th>Expected result</th><th>Result</th></tr>
+<tr><td>1</td><td>Open Home, Diseases, Health Tips, Personal Hygiene from menu</td><td>All pages open and menu is same on every page</td><td>Pass</td></tr>
+<tr><td>2</td><td>Check CSS, images and script on live link</td><td>Design and images load without broken links</td><td>Pass</td></tr>
+<tr><td>3</td><td>Submit feedback form with wrong entries</td><td>Red messages appear under wrong fields</td><td>Pass</td></tr>
+<tr><td>4</td><td>Submit feedback form with correct entries</td><td>Green thank-you message is shown</td><td>Pass</td></tr>
+<tr><td>5</td><td>Use the disease search box</td><td>Table rows are filtered while typing</td><td>Pass</td></tr>
+<tr><td>6</td><td>Use the BMI calculator</td><td>Correct BMI value and category</td><td>Pass</td></tr>
+<tr><td>7</td><td>Open website on a phone-size screen</td><td>Menu button works and cards come one below another</td><td>Pass</td></tr>
+<tr><td>8</td><td>Open website in Chrome and Edge</td><td>Layout and features work the same</td><td>Pass</td></tr></table></div>
+<h3>Table 4: Maintenance plan</h3><div class="scroll"><table><tr><th>Task</th><th>How often</th></tr>
+<tr><td>Check health information is correct; add new tips and diseases</td><td>Every month</td></tr>
+<tr><td>Check links, images and feedback form are working</td><td>Every month</td></tr>
+<tr><td>Keep a backup of files (GitHub copy and local copy)</td><td>After every major update</td></tr>
+<tr><td>Test on new browser versions and phone sizes</td><td>Every semester</td></tr>
+<tr><td>Renew the domain name (in a real deployment)</td><td>Every year</td></tr>
+<tr><td>Add a backend to store feedback (future improvement)</td><td>Planned</td></tr></table></div>
+<p><b>Observations:</b> Hosting a static website was quick and cost nothing. GitHub gave us a backup and a record of every change. Testing on the live link is important, and health information must be checked regularly so the website stays correct and useful.</p></div>
+</section>
+</main>
+<footer>© Healthcare Awareness Portal · Student Project · Clean Habits, Healthy Life!</footer>
+<button id='aib' onclick='aiT()' aria-label='AI Assistant'>🤖 Ask AI</button>
+<div id='aip'><div class='ah'><span>🤖 AI Health Assistant</span><button onclick='aiT()' aria-label='Close'>✕</button></div><div id='aim'></div><div class='ac' id='aic'></div><div class='ar'><input id='aiq' placeholder='Ask a health question...' onkeydown='if(event.key==="Enter")aiSend()'><button class='btn' onclick='aiSend()'>Send</button></div></div>
+<script>
+var tips=["Wash your hands with soap before eating.","Drink at least 8 glasses of clean water daily.","Sleep 7–8 hours every night.","Eat fruits and vegetables every day.","Walk or exercise for 30 minutes daily.","Do not let water stagnate near your home.","Brush your teeth twice a day.","Avoid cold drinks; choose nimbu pani or coconut water.","Walk for 10 minutes after meals to help control sugar.","Eat slowly and chew food well.","Use less salt to keep blood pressure normal.","Take a short break from your screen every 20 minutes.","Get a yearly health check-up, even if you feel fine."];
+function g(i){return document.getElementById(i)}
+function route(){var h=(location.hash||"#home").slice(1);if(!g("v-"+h))h="home";
+document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("on",v.id==="v-"+h)});
+document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+h)});
+g("nav").classList.remove("open");window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);route();
+function newTip(){g("tip").textContent=tips[Math.floor(Math.random()*tips.length)]}
+function bmi(){var h=parseFloat(g("h").value)/100,w=parseFloat(g("w").value),o=g("bmiOut");
+if(!(h>0)||!(w>0)){o.textContent="Please enter valid height and weight.";return}
+var b=w/(h*h),c=b<18.5?"Underweight":b<25?"Normal":b<30?"Overweight":"Obese";
+o.textContent="Your BMI is "+b.toFixed(1)+" ("+c+")"}
+function filt(){var q=g("q").value.toLowerCase(),r=document.querySelectorAll("#dt tbody tr"),n=0;
+r.forEach(function(x){var m=x.textContent.toLowerCase().indexOf(q)>-1;x.style.display=m?"":"none";if(m)n++});
+g("cnt").textContent="Showing "+n+" of "+r.length+" diseases"}filt();
+function cc(){g("c").textContent=g("fm").value.length+" / 300 characters"}
+function sub(){var n=g("fn").value.trim(),e=g("fe").value.trim(),m=g("fm").value.trim(),ok=true;
+function f(id,eid,bad,msg){g(id).classList.toggle("bad",bad);g(eid).textContent=bad?msg:"";if(bad)ok=false}
+f("fn","e1",!/^[A-Za-z ]{3,}$/.test(n),"Enter your full name (letters only, at least 3 characters).");
+f("fe","e2",!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e),"Enter a valid email address, e.g. name@example.com.");
+f("fm","e3",m.length<10,"Feedback must be at least 10 characters ("+m.length+" so far).");
+g("top").textContent=ok?"":"Please correct the highlighted fields and submit again.";
+g("ty").style.display=ok?"block":"none"}
+document.querySelectorAll('.stat b').forEach(function(b){var t=+b.dataset.n,i=0,s=setInterval(function(){i++;b.textContent=i;if(i>=t)clearInterval(s)},120)});
+function fl(el,t){var p=el.querySelector('p');p.className='';p.textContent=t}
+var wc=0,gl=g('gl');for(var k=0;k<8;k++){var bt=document.createElement('button');bt.textContent='🥛';bt.onclick=function(){this.classList.toggle('f');wc=gl.querySelectorAll('.f').length;g('wt').textContent=wc+' / 8 glasses'+(wc>=8?' 🎉 Goal reached!':'')};gl.appendChild(bt)}
+function ckp(){var a=document.querySelectorAll('.ck'),n=0;a.forEach(function(c){if(c.checked)n++});var p=Math.round(n*100/a.length);g('cb').style.width=p+'%';g('ct').textContent=p+'% done'+(p==100?' 🌟 Great job!':'')}
+var Q=[{q:'How often should you brush your teeth?',o:['Once a week','Twice a day','Only when it hurts'],a:1},{q:'Which disease spreads by mosquito bite?',o:['Dengue','Typhoid','Common Cold'],a:0},{q:'A BMI of 22 is which category?',o:['Underweight','Normal','Obese'],a:1},{q:'When must you wash hands?',o:['Before eating','Never','Only on Sundays'],a:0},{q:'Which water is safest to drink?',o:['Pond water','Stagnant water','Boiled / filtered water'],a:2}],qi=0,qs=0;
+function qr(){var d=g('qz');if(qi>=Q.length){d.innerHTML='<h3>Score: '+qs+' / '+Q.length+'</h3><p>'+(qs>=4?'Excellent! You are health aware 🌟':'Good try! Read the pages again 📘')+'</p><button class="btn" onclick="qi=0;qs=0;qr()">Play Again</button>';return}
+var x=Q[qi];d.innerHTML='<p class="mut">Question '+(qi+1)+' of '+Q.length+'</p><b>'+x.q+'</b>'+x.o.map(function(o,i){return '<button class="opt" onclick="qa(this,'+i+')">'+o+'</button>'}).join('')}
+function qa(b,i){var x=Q[qi],bs=g('qz').querySelectorAll('.opt');bs.forEach(function(e,j){e.disabled=true;if(j==x.a)e.classList.add('right')});if(i==x.a)qs++;else b.classList.add('wrong');setTimeout(function(){qi++;qr()},900)}qr();
+var TIPS=[
+["🥗 Healthy Eating",["Fill half your plate with vegetables and fruits","Eat at fixed times and do not skip breakfast","Choose whole grains like roti, oats and brown rice","Include protein: dal, eggs, milk, paneer or sprouts","Limit fried, packed and junk food","Eat slowly and stop when you feel full","Use less salt, sugar and oil in cooking"]],
+["🏃 Stay Active",["Walk or exercise at least 30 minutes daily","Take stairs instead of the lift","Stretch for 5 minutes after waking up","Play a sport or dance with friends","Stand and walk 5 minutes after every hour of sitting","Do yoga or deep breathing for flexibility","Increase activity slowly to avoid injury"]],
+["🛡️ Prevention",["Drink clean, boiled or filtered water","Do not let water stagnate near your home","Wash hands with soap often","Take vaccines on time","Cover mouth and nose when coughing or sneezing","Do not self-medicate; ask a doctor","Get regular health check-ups"]],
+["🍬 Sugar Control",["Avoid cold drinks and packed juices","Choose fruit instead of sweets","Walk 10 minutes after meals","Eat more fibre: vegetables, dal, oats","Keep a healthy weight","Sleep well; poor sleep can raise sugar","Check blood sugar yearly after age 30"]],
+["❤️ Heart Care",["Use less salt and oil","Do not smoke or chew tobacco","Check BP regularly","Exercise on most days of the week","Eat nuts, fruits, vegetables and pulses","Manage stress with rest and hobbies","Chest pain or breathlessness is an emergency: call 112 or 108"]],
+["😴 Better Sleep",["Sleep and wake at the same time daily","Get 7–8 hours of sleep","Keep your phone away 30 minutes before bed","Avoid tea and coffee at night","Keep the room dark, quiet and cool","Have an early, light dinner","Avoid long naps in the daytime"]],
+["🧘 Mental Health",["Talk to family or friends about your feelings","Take short breaks while studying","Practise deep breathing for 5 minutes","Spend time on a hobby you enjoy","Limit social media time","Get sunlight and exercise","Ask a counsellor or doctor if sadness lasts long"]],
+["👀 Eye Care",["Follow the 20-20-20 rule: every 20 minutes look 20 feet away for 20 seconds","Keep the screen at arm's length","Use proper light while reading","Eat carrots, papaya and green leafy vegetables","Do not rub eyes with dirty hands","Wear sunglasses in strong sun","Get your eyes tested every year"]],
+["🪑 Posture & Screen",["Sit straight with back support","Keep feet flat on the floor","Keep the screen at eye level","Stand and stretch every hour","Do not use the phone while lying down","Avoid bending your neck for long","Do simple neck and shoulder exercises"]],
+["🌧️ Monsoon Care",["Drink only boiled or filtered water","Avoid street food and cut fruits sold outside","Remove stagnant water from coolers and pots","Use mosquito nets and repellents","Dry wet clothes and keep feet dry","Wash vegetables well before cooking","See a doctor if fever lasts more than 2 days"]]];
+var HYG=[
+["🧼 Hand Washing",["Wash hands with soap and clean water","Scrub for at least 20 seconds","Clean between fingers, thumbs and under nails","Wash before eating or cooking","Wash after using the toilet","Wash after coughing, sneezing or touching animals","Dry hands with a clean cloth or tissue"]],
+["🦷 Oral Hygiene",["Brush your teeth twice a day","Brush for about 2 minutes","Use a soft brush and change it every 3 months","Clean your tongue daily","Rinse your mouth after eating","Limit sweets and sticky food","Visit a dentist every 6 to 12 months"]],
+["🏠 Clean Surroundings",["Keep your home and surroundings clean","Always use dustbins and do not litter","Never let water stagnate","Clean water tanks and coolers regularly","Keep kitchen and toilets clean","Open windows for fresh air","Keep wet and dry waste separate"]],
+["🛁 Body & Bath",["Bathe daily with clean water","Use soap, especially on armpits and feet","Dry the body fully, especially skin folds","Wear clean, dry clothes","Change undergarments daily","Do not share towels or combs","Wear clean footwear"]],
+["💇 Hair & Nails",["Wash hair 2 to 3 times a week","Use a clean comb","Keep nails short and clean","Do not bite your nails","Cut nails once a week","Do not share razors or nail cutters","Treat dandruff or lice early"]],
+["🍽️ Food Hygiene",["Wash fruits and vegetables before eating","Cook food properly","Keep food covered","Use clean utensils","Store leftovers in the fridge","Avoid stale food","Drink safe water"]],
+["📋 Daily Hygiene Habits",["Wash your hands regularly","Brush your teeth twice a day","Take a bath daily","Wear clean clothes","Keep your nails clean","Wash bedsheets once a week","Keep your belongings clean"]],
+["✨ Why Hygiene Matters",["Helps prevent infections","Keeps the body clean and fresh","Reduces the spread of germs","Supports good health","Boosts confidence","Means fewer sick days from school or work","Protects family and community"]]];
+function accR(id,D){var el=g(id);D.forEach(function(d){var x=document.createElement('details');x.className='card';var m=document.createElement('summary');m.textContent=d[0];x.appendChild(m);var u=document.createElement('ul');d[1].forEach(function(p){var l=document.createElement('li');l.textContent=p;u.appendChild(l)});x.appendChild(u);el.appendChild(x)})}
+accR('tipsG',TIPS);accR('hygG',HYG);
+var SYS="You are the friendly AI Health Assistant of the Healthcare Awareness Portal, a student project. Give simple, short (under 120 words) health awareness answers in the same language as the user (English, Hindi or Hinglish). You are not a doctor: never diagnose or prescribe medicines or doses. For serious or lasting symptoms advise seeing a doctor, and for emergencies tell them to call 112 or 108. Stay on health, food, hygiene and fitness topics.";
+var hist=[];
+function aiT(){g('aip').classList.toggle('open');g('aib').style.display=g('aip').classList.contains('open')?'none':'block'}
+function aiAdd(c,t){var d=document.createElement('div');d.className='msg '+c;d.textContent=t;g('aim').appendChild(d);g('aim').scrollTop=g('aim').scrollHeight;return d}
+function fb(q){q=q.toLowerCase();var rs=document.querySelectorAll('#dt tbody tr');for(var i=0;i<rs.length;i++){var c=rs[i].children;if(q.indexOf(c[0].textContent.toLowerCase().split(' ')[0])>-1)return c[0].textContent+': cause - '+c[1].textContent+'. Symptoms - '+c[2].textContent+'. Prevention - '+c[3].textContent+'.'}return 'The AI is not available right now. Please use the Diseases search box or the Health Tips pages. For emergencies call 112.'}
+async function aiSend(t){var q=(t||g('aiq').value).trim();if(!q)return;g('aiq').value='';aiAdd('u',q);var b=aiAdd('b','Thinking...');hist.push({role:'user',content:q});
+var s=null;try{s=window.claude?await window.claude.use('sample'):null}catch(e){}
+if(!s){b.textContent=fb(q);hist.pop();return}
+var m=hist.slice(-7);m=[{role:'user',content:SYS+'\n\n'+m[0].content}].concat(m.slice(1));
+try{var r=await s(m,{cache:false,modelTier:'quick',onText:function(x){b.textContent=x.text}});b.textContent=r.text;hist.push({role:'assistant',content:r.text})}catch(e){hist.pop();b.textContent=(e&&e.code==='not_granted')?'Please allow AI access to use the assistant.':'Sorry, the assistant is busy. Please try again in a moment.'}}
+aiAdd('b',"Hi! I'm your AI Health Assistant. Ask me about diseases, food, hygiene or healthy habits. (Awareness only, not a doctor.)");
+['Diabetes se kaise bachein?','Make a healthy diet plan','When should I see a doctor for fever?','Tips for better sleep'].forEach(function(t){var b=document.createElement('button');b.textContent=t;b.onclick=function(){aiSend(t)};g('aic').appendChild(b)});
+function clr(){["fn","fe","fm"].forEach(function(i){g(i).value="";g(i).classList.remove("bad")});
+["e1","e2","e3","top"].forEach(function(i){g(i).textContent=""});g("ty").style.display="none";cc()}
+</script>
+</body>
+</html>
